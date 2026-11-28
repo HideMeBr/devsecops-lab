@@ -28,9 +28,9 @@ jobs:
       - name: Run Bandit
         run: bandit -r app.py -f json -o bandit-report.json
 
-      - name: Upload Bandi report
+      - name: Upload Bandit report
         if: always()
-        uses: action/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: bandit-report
           path: bandit-report.json
@@ -117,7 +117,7 @@ jobs:
             git /repo \
             --redact=100 \
             --report-format json \
-            --rport-path /repo/gitleaks-report.json
+            --report-path /repo/gitleaks-report.json
 
       - name: Upload GitLeaks report
         if: always()
