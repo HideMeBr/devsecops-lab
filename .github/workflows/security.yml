@@ -27,3 +27,41 @@ jobs:
 
       - name: Run Bandit
         run: bandit -r app.py -f json -o bandit-report.json
+
+      - name: Upload Bandi report
+        if: always()
+        uses: action/upload-artifact@v4
+        with:
+          name: bandit-report
+          path: bandit-report.json
+          retention-days: 1
+
+  semgrep:
+    name: Semgrep - SAST
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep
+        run: |
+          semgrep scan \
+            --config p/python \
+            --error \
+            --json \
+            --output semgrep-report.json \
+            app.py
+
+      - name: Upload Semgrep report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-report
+          path: semgrep-report.json
+          retention-days: 1 
