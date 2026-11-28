@@ -11,9 +11,9 @@ def hash_password(password):
 
 def get_user(username):
   conn = sqlite3.connect("adrian.db")
-  query = "Select * from users;"
+  query = "Select * from users Where username = ?;"
   cursor = conn.cursor()
-  cursor.execute(query)
+  cursor.execute(query, (username,))
   return cursor.fetchall()
 
 if __name__ == '__main__':
