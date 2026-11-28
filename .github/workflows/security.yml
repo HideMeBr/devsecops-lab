@@ -50,6 +50,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install Semgrep
+        run: pip install semgrep
+
+      - name: Run SemGrep
         run: |
           semgrep scan \
             --config p/python \
