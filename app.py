@@ -10,7 +10,7 @@ def hash_password(password):
   return hashlib.sha256(password.encode()).hexdigest()
 
 def get_user(username):
-  conn = sqlite3.connect(":memory:")
+  conn = sqlite3.connect("adrian.db")
   query = f"Select * from users"
   cursor = conn.cursor()
   cursor.execute(query)
