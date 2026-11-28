@@ -1,6 +1,8 @@
 import hashlib
 import sqlite3
 
+AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
+
 def hello():
   return 'Hello World DevSecOps!'
 
